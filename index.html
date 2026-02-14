@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Gemita de mi Corazón</title>
+    <style>
+        /* ========== CSS COMPLETO ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #12050b;
+            font-family: 'Georgia', serif;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .oculto { display: none !important; }
+
+        /* --- PANTALLA INICIO --- */
+        #pantalla-inicio {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px;
+            text-align: center;
+            background: radial-gradient(circle, #2a0a1a 0%, #12050b 100%);
+        }
+
+        .texto-principal { max-width: 800px; }
+
+        .linea-animada {
+            color: #ffb7c5;
+            font-size: 1.9rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0px #8b2635, 0 0 20px rgba(255, 183, 197, 0.5);
+            opacity: 0;
+            animation: aparecerFlotando 1.5s forwards;
+        }
+
+        @keyframes aparecerFlotando {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #pregunta-estilo {
+            margin-top: 40px;
+            font-size: 2.2rem;
+            color: white;
+            text-shadow: 0 0 15px #ff4d6d;
+        }
+
+        #botones-pregunta {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        #btn-si {
+            background: #ff4d6d;
+            color: white;
+            padding: 15px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 0 20px #ff4d6d;
+            transition: transform 0.3s;
+        }
+
+        #btn-si:hover { transform: scale(1.1); background: #ff6b8b; }
+
+        #btn-no {
+            background: #333;
+            color: #ffb7c5;
+            padding: 15px 50px;
+            border: 2px solid #ff4d6d;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #btn-no:hover {
+            background: #ff4d6d;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ff4d6d;
+        }
+
+        /* --- PANTALLA FINAL --- */
+        #pantalla-final {
+            min-height: 100vh;
+            width: 100vw;
+            background: #12050b;
+            display: flex;
+        }
+
+        .panel-lateral {
+            width: 18vw;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.1);
+            scrollbar-width: none;
+        }
+
+        .panel-lateral::-webkit-scrollbar { display: none; }
+
+        #muro-izquierdo { border-right: 1px solid rgba(255, 183, 197, 0.3); }
+        #muro-derecho { border-left: 1px solid rgba(255, 183, 197, 0.3); }
+
+        .elemento-lateral {
+            background: rgba(255, 183, 197, 0.1);
+            border-radius: 50%;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: fadeInLateral 1s forwards;
+            opacity: 0;
+            transform: translateY(30px);
+            width: 90%;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 0 10px rgba(255, 183, 197, 0.2);
+            transition: all 0.3s;
+        }
+
+        @keyframes fadeInLateral {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .elemento-lateral img {
+            width: 100%;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border: 2px solid rgba(255, 183, 197, 0.3);
+        }
+
+        .elemento-lateral p {
+            color: #ffb7c5;
+            font-size: 0.9rem;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(255, 183, 197, 0.5);
+        }
+
+        /* --- ESCENA CENTRAL --- */
+        #escena-central {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            height: 100vh;
+            padding-top: 50px;
+        }
+
+        #contenedor-corazon-marco {
+            position: relative;
+            width: 450px;
+            height: 450px;
+            z-index: 20;
+            margin-top: 20px;
+        }
+
+        #marco-flores-corazon {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .corazon-fondo {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: #ff4d6d;
+            clip-path: path('M225,442 C225,442 45,294 45,171 C45,98 112,49 180,49 C214,49 225,85 225,85 C225,85 236,49 270,49 C338,49 405,98 405,171 C405,294 225,442 225,442 Z');
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 80px #ff4d6d;
+            animation: latido 1.5s infinite;
+            z-index: 10;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        #foto-especial {
+            width: 80%;
+            height: 80%;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid white;
+        }
+
+        /* --- CAMINO DE FLORES --- */
+        #camino-flores {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            top: 0;
+            left: 0;
+        }
+
+        .flor {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            animation: florecer 0.8s forwards;
+        }
+
+        .flor-camino-izquierda { left: calc(50% - 80px) !important; }
+        .flor-camino-derecha { left: calc(50% + 80px) !important; }
+
+        @keyframes florecer {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .petalo {
+            position: absolute;
+            width: 14px;
+            height: 28px;
+            background: #ffb7c5;
+            border-radius: 50% 50% 0 50%;
+            transform-origin: bottom center;
+            border: 1px solid #ff8da1;
+        }
+
+        /* --- PANTALLA DE RECUERDOS --- */
+        #pantalla-recuerdos {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2a0a1a 0%, #12050b 100%);
+            z-index: 1000;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #contenedor-recuerdos {
+            width: 100%;
+            max-width: 600px;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .recuerdo-activo {
+            background: rgba(255, 183, 197, 0.15);
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid rgba(255, 77, 109, 0.5);
+            width: 100%;
+            animation: aparecerRecuerdo 1s forwards;
+        }
+
+        @keyframes aparecerRecuerdo {
+            from { opacity: 0; transform: scale(0.8) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .recuerdo-activo img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border: 3px solid #ff8da1;
+        }
+
+        .recuerdo-activo p {
+            color: #ffb7c5;
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 0 0 20px #ff4d6d;
+        }
+
+        .progreso-recuerdos {
+            margin-top: 20px;
+            color: #ffb7c5;
+            border-top: 1px solid rgba(255, 183, 197, 0.3);
+            padding-top: 15px;
+        }
+
+        #controles-recuerdos {
+            margin-top: 30px;
+            display: flex;
+            gap: 20px;
+        }
+
+        #btn-siguiente-recuerdo, #btn-volver-inicio {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        #btn-siguiente-recuerdo {
+            background: #ff4d6d;
+            color: white;
+            box-shadow: 0 0 20px #ff4d6d;
+        }
+
+        #btn-volver-inicio {
+            background: transparent;
+            color: #ffb7c5;
+            border: 2px solid #ff4d6d;
+        }
+
+        #btn-siguiente-recuerdo:hover, #btn-volver-inicio:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px #ff4d6d;
+        }
+
+        @media (max-width: 768px) {
+            #pantalla-final { flex-direction: column; }
+            .panel-lateral {
+                width: 100%;
+                height: auto;
+                max-height: 30vh;
+                display: flex;
+                overflow-x: auto;
+            }
+            .elemento-lateral { min-width: 150px; margin-right: 10px; }
+            #contenedor-corazon-marco { width: 300px; height: 300px; }
+            .corazon-fondo { width: 300px; height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <audio id="musica" loop src="perfect.mp3"></audio>
+
+    <div id="pantalla-inicio">
+        <div class="contenedor-declaracion">
+            <div id="texto-escrito" class="texto-principal"></div>
+            <div id="bloque-pregunta" class="oculto">
+                <h2 id="pregunta-estilo">¿Te gustaría ser mi novia en algún futuro?</h2>
+                <div id="botones-pregunta">
+                    <button id="btn-si">SÍ</button>
+                    <button id="btn-no">NO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="pantalla-final" class="oculto">
+        <div id="muro-izquierdo" class="panel-lateral"></div>
+        <div id="escena-central">
+            <div id="contenedor-corazon-marco">
+                <div id="marco-flores-corazon"></div>
+                <div class="corazon-fondo">
+                    <img src="mividalinda.jpeg" id="foto-especial" alt="Mi vida linda">
+                </div>
+            </div>
+            <div id="camino-flores"></div>
+        </div>
+        <div id="muro-derecho" class="panel-lateral"></div>
+    </div>
+
+    <div id="pantalla-recuerdos" class="oculto">
+        <div id="contenedor-recuerdos"></div>
+        <div id="controles-recuerdos">
+            <button id="btn-siguiente-recuerdo" class="oculto">Siguiente Recuerdo ❤️</button>
+            <button id="btn-volver-inicio">Volver al Inicio</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
